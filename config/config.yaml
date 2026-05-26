@@ -1,0 +1,48 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  mode: debug          # debug | release
+  pprof: true
+  pprofPort: 6060
+  metrics: true
+  online: true         # true: fetch from upstream if local miss; false: local only
+
+upstream:
+  scheme: https
+  host: huggingface.co          # or hf-mirror.com
+  backupHost: hf-mirror.com
+  timeout: 30                   # seconds, 0 = no timeout
+
+download:
+  blockSize: 8388608            # 8MB per block
+  maxConcurrency: 8             # max goroutines per file download
+  respChunkSize: 4096           # response chunk size in bytes
+  retryAttempts: 3
+  retryDelay: 1                 # seconds
+
+cache:
+  rootPath: ./repos
+  defaultExpiration: 30         # minutes
+  cleanupInterval: 60           # minutes
+  sizeLimit: 107374182400       # 100GB in bytes
+  cleanStrategy: LRU            # LRU | FIFO | LARGE_FIRST
+
+redis:
+  enabled: false
+  addr: localhost:6379
+  password: ""
+  db: 0
+
+log:
+  level: info                   # debug | info | warn | error
+  maxSize: 20                   # MB
+  maxBackups: 10
+  maxAge: 90                    # days
+  compress: true
+
+modelscope:
+  enabled: true
+  officialBaseURL: https://www.modelscope.cn
+  chunkSize: 8388608            # 8MB
+  maxRetry: 5
+  retryDelay: 3                 # seconds

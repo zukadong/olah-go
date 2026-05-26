@@ -1,0 +1,41 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  mode: release
+  pprof: false
+  pprofPort: 6060
+  metrics: true
+  online: true
+
+upstream:
+  scheme: https
+  host: huggingface.co
+  backupHost: hf-mirror.com
+  timeout: 30
+
+download:
+  blockSize: 8388608
+  maxConcurrency: 8
+  respChunkSize: 4096
+  retryAttempts: 3
+  retryDelay: 1
+
+cache:
+  rootPath: /app/repos
+  defaultExpiration: 30
+  cleanupInterval: 60
+  sizeLimit: 107374182400
+  cleanStrategy: LRU
+
+redis:
+  enabled: false
+  addr: redis:6379
+  password: ""
+  db: 0
+
+log:
+  level: info
+  maxSize: 50
+  maxBackups: 10
+  maxAge: 30
+  compress: true

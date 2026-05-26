@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  olah-go:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: olah-go
+    ports:
+      - "8080:8080"
+      - "6060:6060"
+    volumes:
+      - ./config/config.yaml:/app/config/config.yaml
+      - olah-data:/app/repos
+      - olah-logs:/app/log
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: olah-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    profiles:
+      - with-redis
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: olah-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: unless-stopped
+    profiles:
+      - monitoring
+
+volumes:
+  olah-data:
+  olah-logs:
+  redis-data:
